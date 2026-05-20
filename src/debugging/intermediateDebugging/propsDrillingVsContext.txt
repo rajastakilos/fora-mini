@@ -1,0 +1,8 @@
+App
+  Layout
+    MainContent
+      AdvisorPage
+        AdvisorList
+          AdvisorCard
+
+Components should not receive and pass props they do not use.         

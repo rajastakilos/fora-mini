@@ -1,0 +1,5 @@
+// Re-render when (SPPC)
+Its state changes
+Its props change
+Its parent re-renders
+Its context value changes

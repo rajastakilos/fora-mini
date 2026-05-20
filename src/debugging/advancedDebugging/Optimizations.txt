@@ -1,0 +1,6 @@
+I would first avoid optimizing blindly. 
+A parent re-rendering is normal in React.
+ If the child is expensive or the list is large, I would use React DevTools Profiler to identify the slow component. 
+ useMemo: Then I’d memoize expensive derived data with useMemo, 
+ useCallback: stabilize callback props with useCallback: (“Only recreate this function when its dependencies change.”)
+ React.memo: and wrap expensive child components with React.memo only if their props can stay referentially stable (vs. last render).

@@ -1,0 +1,123 @@
+1. Local UI State: State only one component cares about.
+    Ex.
+    form input text
+    dropdown open/closed
+    modal open/closed
+    selected tab
+    hover/focus-ish UI state
+
+    Use: useState
+
+2. Derived State: Data you compute from existing state.
+    Ex.
+    filteredAdvisors = advisors + searchText
+    favoriteAdvisors = advisors + favoriteAdvisorIds
+    advisor detail = advisors + route param
+
+    Use:
+    plain calculation
+    custom hook if reusable
+    useMemo only if expensive
+
+3. Client app state: State created by the frontend that multiple components need.
+    Ex.
+    searchText
+    favoriteAdvisorIds
+    theme
+    currently open global modal
+    wizard progress
+    temporary client-only selections
+
+    Use:
+    Context + reducer
+    Redux/Zustand if app gets larger
+
+4. Server state: Data owned by the backend.
+    Ex.
+    advisors
+    user profile
+    notifications
+    orders
+    trips
+    messages
+
+    Client vs. Server:
+    Context is good for client state.
+    React Query / SWR are usually better for server state.
+
+    5. This App's state:
+    name/specialty/location form fields
+    → local UI state
+    → useState inside AddAdvisorForm
+
+    searchText
+    → client app state
+    → Context/reducer + useAdvisorSearch
+
+    favoriteAdvisorIds
+    → client app state
+    → Context/reducer + localStorage persistence
+
+    advisors
+    → server state simulation
+    → currently Context/reducer + fake API
+
+    filteredAdvisors
+    → derived state
+    → useFilteredAdvisors
+
+    favoriteAdvisors
+    → derived state
+    → computed in FavoritesPage
+
+    advisor detail
+    → derived from server state + URL param
+    → AdvisorDetailPage
+
+    6. Ladder:
+    Only one component needs it?
+    → useState inside that component
+
+    Several nearby components need it?
+    → lift state to closest common parent
+
+    Many distant components/pages need it?
+    → Context
+
+    Updates are complex/event-driven?
+    → useReducer
+
+    Large app, many features, middleware/devtools/persistence?
+    → Redux/Zustand
+
+    Remote API data with caching/refetch/stale concerns?
+    → React Query/SWR
+
+
+    7. Context as a footgun
+    Everything is global.
+    Components import the store directly for tiny local concerns.
+    Reducer has unrelated domains mixed together.
+    Every small state change re-renders a large subtree.
+    Action names become scattered everywhere.
+    Context value becomes huge.
+
+    8. When does a reducer get too big: A reducer is useful while actions are related.
+    Ex. Okay:
+    advisorReducer
+    - load advisors
+    - add advisor
+    - toggle favorite
+    - search text
+
+    No:
+    advisorReducer
+    - advisors
+    - auth
+    - billing
+    - notifications
+    - chat
+    - route state
+    - theme
+    - modals
+    
